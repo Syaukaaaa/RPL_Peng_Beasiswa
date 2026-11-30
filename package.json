@@ -1,0 +1,31 @@
+{
+  "name": "beasiswa-api",
+  "version": "0.1.0",
+  "description": "API Pengajuan Beasiswa (UC-02: FR-04, FR-05, FR-06)",
+  "main": "src/main/server.js",
+  "scripts": {
+    "start": "node src/main/server.js",
+    "lint": "eslint .",
+    "test": "jest",
+    "build": "node scripts/build.js"
+  },
+  "license": "MIT",
+  "jest": {
+    "testMatch": [
+      "**/src/test/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "src/main/**/*.js",
+      "!src/main/server.js"
+    ]
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "jest": "^30.5.2"
+  }
+}
