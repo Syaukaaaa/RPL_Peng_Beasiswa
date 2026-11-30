@@ -10,7 +10,7 @@ class MahasiswaRepository {
 
 class PeriodeRepository {
   constructor(
-    seed = [{ id: 1, nama: 'Beasiswa 2026/1', buka: '2026-01-01', tutup: '2026-12-31' }]
+    seed = [{ id: 1, nama: 'Beasiswa 2026/1', buka: '2026-01-01', tutup: '2027-12-31' }]
   ) {
     this.data = seed;
   }
