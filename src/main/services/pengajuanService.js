@@ -38,6 +38,7 @@ class PengajuanService {
     }
 
     return this.pengajuanRepo.save({
+      nomorPendaftaran: this.pengajuanRepo.generateNomorPendaftaran(sekarang.getFullYear()),
       nim,
       periodeId,
       berkas,
