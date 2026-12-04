@@ -52,4 +52,17 @@ describe('PengajuanService.ajukan (UC-02: FR-04, FR-05, FR-06)', () => {
       expect.objectContaining({ code: 'MAHASISWA_TIDAK_AKTIF', status: 403 })
     );
   });
+    test('TC-06: pengajuan tersimpan punya nomor pendaftaran unik (FR-06)', () => {
+    const service = buatService({
+      mahasiswa: [
+        { nim: '2341760001', nama: 'A', aktif: true },
+        { nim: '2341760002', nama: 'B', aktif: true },
+      ],
+    });
+    const a = service.ajukan(input);
+    const b = service.ajukan({ ...input, nim: '2341760002' });
+    expect(a.nomorPendaftaran).toBe('BSW-2026-0001');
+    expect(b.nomorPendaftaran).toBe('BSW-2026-0002');
+    expect(a.nomorPendaftaran).not.toBe(b.nomorPendaftaran);
+  });
 });

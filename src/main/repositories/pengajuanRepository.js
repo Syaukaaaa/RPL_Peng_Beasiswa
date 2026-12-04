@@ -3,7 +3,12 @@
 class PengajuanRepository {
   constructor() {
     this.data = [];
-    this.nextId = 1;
+        this.nextId = 1;
+    this.nextNomor = 1;
+  }
+ 
+  generateNomorPendaftaran(tahun) {
+    return `BSW-${tahun}-${String(this.nextNomor++).padStart(4, '0')}`;
   }
 
   save(pengajuan) {
